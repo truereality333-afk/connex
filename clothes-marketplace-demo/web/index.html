@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeChain Clothes Marketplace (demo)</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Clothes Marketplace <span class="badge">VeChain testnet demo</span></h1>
+        <vdk-button></vdk-button>
+      </header>
+      <p id="who">Not connected</p>
+
+      <section>
+        <h2>1. Mint a clothing NFT</h2>
+        <form id="mint-form">
+          <input id="mint-uri" placeholder="Metadata URI, e.g. ipfs://…/jacket.json" />
+          <button type="submit">Mint</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>2. List an item</h2>
+        <form id="list-form">
+          <input id="list-id" type="number" min="1" required placeholder="Token ID" />
+          <input id="list-price" required placeholder="Price in VET, e.g. 10" />
+          <button type="submit">Approve + list (1 tx, 2 clauses)</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>3. Buy an item</h2>
+        <form id="lookup-form">
+          <input id="buy-id" type="number" min="1" required placeholder="Token ID" />
+          <button type="submit" class="secondary">Look up</button>
+          <button type="button" id="buy-btn" disabled>Buy</button>
+          <button type="button" id="cancel-btn" class="secondary">Cancel my listing</button>
+        </form>
+        <p id="listing"></p>
+      </section>
+
+      <section>
+        <h2>Activity</h2>
+        <ul id="log"></ul>
+      </section>
+
+      <footer>Demo on VeChain testnet. Contracts are unaudited. Built by Phillip Mitchell.</footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
